@@ -23,7 +23,7 @@ class WordCard extends StatelessWidget {
     Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (_) => ReviewWordScreen(),
+        builder: (_) => ReviewWordScreen(word: word),
       ),
     );
   }

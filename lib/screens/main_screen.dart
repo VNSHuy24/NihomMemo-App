@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:nihonmemo/screens/note_tab.dart';
 import '../widgets/task_menu.dart'; // 👉 gọi TaskMenu
 import 'home_tab.dart';
-import 'note_tab.dart';
+import 'note_tab_home.dart';
 import 'profile_tab.dart';
 
 class MainScreen extends StatefulWidget {

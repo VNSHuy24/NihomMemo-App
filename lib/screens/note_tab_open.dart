@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import '../widgets/custom_app_bar.dart';
 import '../widgets/word_card.dart';
+import '../widgets/small_widget.dart';
+
 class NoteTabOpen extends StatefulWidget {
   final String title;
   final int totalWords;
@@ -36,9 +38,20 @@ class _NoteTabOpenState extends State<NoteTabOpen>{
 
   Row leftContent(){
     return Row(
-        children: [
-          Text(widget.title, style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white)),
-        ]
+      children: [
+        backButton(context),
+        SizedBox(width: 10),
+
+        Text(
+          widget.title,
+          style: TextStyle(
+            fontSize: 16,
+            fontWeight: FontWeight.bold,
+            color: Colors.white
+          )
+        ),
+
+      ]
     );
   }
 

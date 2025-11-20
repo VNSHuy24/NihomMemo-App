@@ -1,9 +1,16 @@
 import 'package:flutter/material.dart';
 import '../widgets/custom_app_bar.dart';
 import '../widgets/analysis_card.dart';
+import '../widgets/drag_drop_word_view.dart';
+import '../widgets/small_widget.dart';
 
 class ReviewWordScreen extends StatefulWidget {
-  const ReviewWordScreen({super.key});
+  final String word;
+
+  const ReviewWordScreen({
+    super.key,
+    required this.word,
+  });
 
   @override
   State<ReviewWordScreen> createState() => _ReviewWordScreenState();
@@ -50,50 +57,54 @@ Widget reviewButtonTemplate(
 }
 
 
-Widget buttonGroup(){
-  return Column(
-    children: [
-      reviewButtonTemplate(
-          const Text("Review every day", style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16)),
-          1, Color(0xFF58A1FF), Color(0xFFF5F5F5)),
-      reviewButtonTemplate(
-          const Text("Review every 3 days", style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16)),
-          1, Color(0xFF58A1FF), Color(0xFFF5F5F5)),
-      reviewButtonTemplate(
-          const Text("Review every 1 weeks", style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16)),
-          1, Color(0xFF58A1FF), Color(0xFFF5F5F5)),
-      reviewButtonTemplate(
-          const Text("Review every 2 weeks", style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16)),
-          1, Color(0xFF58A1FF), Color(0xFFF5F5F5)),
-      reviewButtonTemplate(
-          const Text("Review every 1 months", style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16)),
-          1, Color(0xFF58A1FF), Color(0xFFF5F5F5)),
-      reviewButtonTemplate(
-          const Text("Review every 3 months", style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16)),
-          1, Color(0xFF58A1FF), Color(0xFFF5F5F5)),
-  ]);
-}
-
-
 
 
 class _ReviewWordScreenState extends State<ReviewWordScreen> {
+
+
+
+  Widget leftContent(){
+    return Row(children: [
+      backButton(context),
+
+      SizedBox(width: 8),
+      Text(
+        widget.word,
+        style: TextStyle(
+          fontSize: 20,
+          color: Colors.white,
+          fontWeight: FontWeight.bold,
+        ),
+      ),
+    ],);
+
+  }
+
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CustomAppBar(
-        leftContent: const Text("くうき",
-          style: TextStyle(
-            fontSize: 20,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
+        leftContent: leftContent(),
+        rightContent: SizedBox(width: 0,),
+        backgroundColor: Color(0xFF58A1FF),
       ),
       //body: Text ("hihi"),
       body: Padding(
         padding: EdgeInsets.all(12),
         child: SingleChildScrollView(
-          child: AnalysisCard(accton: buttonGroup()),
+          child: Column(
+            children: [
+              AnalysisCard(
+                acction: () {
+                  print("Bấm Add to Box");
+                },
+              ),
+
+              SizedBox(height: 8,),
+              DragDropWordView(word: "くうき")
+            ],
+          )
         ),
       ),
     );

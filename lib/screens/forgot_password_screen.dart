@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:nihonmemo/widgets/forgot_password_card.dart';
+import '../widgets/forgot_password_card.dart';
 import '../widgets/auth_background.dart';
 import '../widgets/login_card.dart';
 
